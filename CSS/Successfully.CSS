@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+/* خلفية داكنة شفافة تغطي الصورة */
+.background-overlay {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.6);
+    background-image: url(background.jpg);
+    filter: blur(3px);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* 💥 الحل: دمج التراكب (اللون) فوق الصورة */
+    .background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), /* الطبقة الأولى: التراكب */
+
+
+/* لضمان ظهور مربع التأكيد فوق التراكب */
+.confirmation-box {
+    position: relative; /* مهم لضمان بقائه فوق التراكب */
+    z-index: 10;
+    /* ... باقي الأنماط ... */
+}
+
+
+
+
+
+/*
+* 1. التصميم الأساسي للصفحة
+*/
+body {
+    display: flex; /* لترتيب العناصر في المنتصف */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* لملء ارتفاع الشاشة */
+    margin: 0;
+    background-color: #f4f7f6; /* لون خلفية خفيف */
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    text-align: right;
+    direction: rtl; /* لضمان دعم اللغة العربية */
+}
+
+/*
+* 2. حاوية الرسالة
+*/
+.confirmation-box {
+    background-color: #ffffff;
+    padding: 40px 60px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px; /* المسافة بين النص والأيقونة */
+    border-right: 5px solid #cdc83d; /* شريط جانبي أخضر للتأكيد */
+}
+
+/*
+* 3. تصميم النص
+*/
+.message-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d4af37; /* لون أخضر للنص */
+}
+
+/*
+* 4. تصميم أيقونة الصح (Checkmark)
+*/
+.checkmark-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #d4af37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* الحركة: يبدأ صغيراً ثم يكبر */
+    transform: scale(0);
+    animation: bounceIn 0.6s ease-out forwards;
+    animation-delay: 0.2s; /* تأخير بسيط للبدء بعد تحميل الصفحة */
+}
+
+/*
+* 5. تصميم خط الصح (يتم رسمه بواسطة CSS)
+*/
+.checkmark-circle::before {
+    content: '✓'; /* رمز علامة الصح */
+    font-size: 40px;
+    color: #ffffff;
+    /* حركة إضافية: دوران بسيط */
+    animation: spin 1.5s ease-out infinite alternate; /* دوران ذهاب وإياب */
+}
+
+/*
+* 6. تعريف الحركات (Animations)
+*/
+/* حركة الظهور (Bounce In) */
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* حركة الدوران البسيط (Spin) */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 16px;
+    z-index: 1000;
+}
